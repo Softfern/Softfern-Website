@@ -1,0 +1,67 @@
+name: Deploy
+
+# Triggers redeployments in Dokploy after CI succeeds on main. Dokploy builds
+# each service from this repository using its Dockerfile.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions),
+# copied from each Dokploy application's Deployments → Webhook URL:
+#   DOKPLOY_API_WEBHOOK_URL
+#   DOKPLOY_WEB_WEBHOOK_URL
+#
+# If the secrets are not set, the job is skipped. Alternatively, enable
+# Dokploy's own GitHub auto-deploy and delete this workflow.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      service:
+        description: Service to deploy
+        type: choice
+        options: [all, api, web]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Dokploy
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://softfern.sumox.net
+    env:
+      SERVICE: ${{ inputs.service || 'all' }}
+      API_WEBHOOK: ${{ secrets.DOKPLOY_API_WEBHOOK_URL }}
+      WEB_WEBHOOK: ${{ secrets.DOKPLOY_WEB_WEBHOOK_URL }}
+    steps:
+      - name: Check configuration
+        id: config
+        run: |
+          if [ -z "$API_WEBHOOK" ] || [ -z "$WEB_WEBHOOK" ]; then
+            echo "::notice::Dokploy webhook secrets are not configured; skipping deployment."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The API is triggered first because it applies database migrations on
+      # start-up. Migrations are additive, so the website keeps working with
+      # either API version while both deployments run.
+      - name: Deploy API
+        if: steps.config.outputs.enabled == 'true' && (env.SERVICE == 'all' || env.SERVICE == 'api')
+        run: curl -fsS --retry 3 --retry-all-errors -X POST "$API_WEBHOOK" -o /dev/null
+
+      - name: Deploy website
+        if: steps.config.outputs.enabled == 'true' && (env.SERVICE == 'all' || env.SERVICE == 'web')
+        run: curl -fsS --retry 3 --retry-all-errors -X POST "$WEB_WEBHOOK" -o /dev/null

@@ -1,0 +1,80 @@
+# Full Softfern stack: PostgreSQL, API and website.
+#
+#   cp .env.example .env   # then set POSTGRES_PASSWORD
+#   docker compose up -d --build
+#
+# PostgreSQL is only reachable on the internal network. In Dokploy, each
+# service is deployed separately; see docs/deployment.md.
+
+name: softfern
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-softfern}
+      POSTGRES_USER: ${POSTGRES_USER:-softfern}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: softfern-api:local
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-softfern}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-softfern}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8080}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+      GITHUB_ORG: ${GITHUB_ORG:-Softfern}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_SYNC_ENABLED: ${GITHUB_SYNC_ENABLED:-true}
+      GITHUB_SYNC_INTERVAL_SECS: ${GITHUB_SYNC_INTERVAL_SECS:-900}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-false}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      RUST_LOG: ${RUST_LOG:-info}
+    ports:
+      - "${API_PUBLISH_PORT:-8080}:8080"
+    networks: [backend, frontend]
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8080}
+    image: softfern-web:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # Server-side requests use the internal service name, not the public URL.
+      API_INTERNAL_URL: http://api:8080
+      API_REVALIDATE_SECONDS: ${API_REVALIDATE_SECONDS:-300}
+    ports:
+      - "${WEB_PUBLISH_PORT:-3000}:3000"
+    networks: [frontend]
+
+networks:
+  backend:
+    internal: true
+  frontend: {}
+
+volumes:
+  postgres-data:

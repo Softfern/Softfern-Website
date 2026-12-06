@@ -2,7 +2,7 @@
  * Site-wide constants and public configuration.
  *
  * `NEXT_PUBLIC_*` values are inlined at build time. Server-only settings
- * (such as the internal API URL) live in `lib/api/config.ts`.
+ * (such as the internal API URL) live in `lib/api/client.ts`.
  */
 
 function trimSlash(value: string): string {

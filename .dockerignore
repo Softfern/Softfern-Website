@@ -1,0 +1,15 @@
+# Keep build contexts small and free of secrets.
+.git
+.github
+**/node_modules
+**/.next
+**/target
+target
+**/*.log
+**/.env
+**/.env.*
+!**/.env.example
+coverage
+docs
+*.md
+!content/**/*.md

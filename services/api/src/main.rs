@@ -26,6 +26,12 @@ async fn main() -> ExitCode {
         return healthcheck().await;
     }
 
+    // Local development convenience: values from `.env` files never override
+    // variables that are already set, and production images ship no such file.
+    for path in [".env", "services/api/.env"] {
+        let _ = dotenvy::from_path(path);
+    }
+
     let config = match Config::from_env() {
         Ok(config) => config,
         Err(error) => {
