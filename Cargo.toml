@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["services/api"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+authors = ["Softfern contributors"]
+repository = "https://github.com/Softfern/Softfern-Website"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

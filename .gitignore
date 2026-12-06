@@ -1,0 +1,24 @@
+# Rust
+/target/
+
+# Node
+node_modules/
+.pnpm-store/
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+*.tsbuildinfo
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+!apps/web/.env.example
+!services/api/.env.example
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.log

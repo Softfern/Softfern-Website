@@ -1,0 +1,410 @@
+# Softfern applications catalog
+#
+# This file decides which repositories in the Softfern GitHub organization are
+# presented on the website, and how they are described. Descriptions, features,
+# platforms and requirements are taken from each project's own README and
+# documentation. Release versions, changelogs, assets and checksums are NOT
+# stored here: the API synchronises them from GitHub Releases.
+#
+# `repository` is either a repository name in GITHUB_ORG or "owner/name".
+# Add a new application by appending an [[applications]] table; no code changes
+# are needed. The file is embedded at build time and can be overridden at
+# runtime with CATALOG_PATH.
+
+# ---------------------------------------------------------------------------
+[[applications]]
+slug = "softfern-notes"
+name = "Softfern Notes"
+kind = "application"
+status = "active"
+tagline = "A lightweight, open-source desktop notes application built in Rust."
+description = """
+Softfern Notes is a private, offline-first desktop notes application written \
+entirely in Rust. It is a calm alternative to Windows Sticky Notes and Notepad: \
+no accounts, no telemetry, no cloud, no subscriptions, and no web runtime."""
+repository = "Softfern-Notes"
+license = "MIT"
+icon = "/apps/softfern-notes/icon.svg"
+docs_path = "/docs/applications/softfern-notes"
+features = [
+  "Three-pane native interface: collapsible sidebar, notes list, and editor.",
+  "Create, rename, duplicate, pin, archive, and delete notes with a recoverable trash.",
+  "Debounced automatic saving to a local SQLite database.",
+  "Full-text search across note titles and bodies, with sorting and list/grid views.",
+  "Folders and coloured tags with per-folder note counts.",
+  "Sticky note windows with saved geometry, always-on-top, and configurable opacity.",
+  "Markdown editor with a safe, native preview.",
+  "Undo/redo, find and replace, configurable fonts, and word and character counters.",
+  "Import and export of .txt, .md, and .json files, plus local verified backups.",
+  "Light, dark, and system themes, adjustable accent, compact mode, reduced motion, and high contrast.",
+  "Customisable keyboard shortcuts and an optional system tray.",
+  "Works completely offline.",
+]
+
+[[applications.platforms]]
+os = "windows"
+architectures = ["x86_64"]
+minimum_version = "Windows 10"
+
+[[applications.platforms]]
+os = "linux"
+architectures = ["x86_64"]
+notes = "X11 or Wayland session and GTK 3. System tray support requires a status notifier host."
+
+[[applications.platforms]]
+os = "macos"
+architectures = ["arm64", "x86_64"]
+minimum_version = "macOS 12"
+notes = "Packages are not notarised. Tray support is experimental."
+
+[[applications.screenshots]]
+src = "/apps/softfern-notes/screenshots/main-light.png"
+alt = "Softfern Notes main window in the light theme, showing the sidebar, notes list and editor."
+width = 1176
+height = 799
+caption = "Main window (light)"
+
+[[applications.screenshots]]
+src = "/apps/softfern-notes/screenshots/main-dark.png"
+alt = "Softfern Notes main window in the dark theme."
+width = 1176
+height = 799
+caption = "Main window (dark)"
+
+[[applications.screenshots]]
+src = "/apps/softfern-notes/screenshots/settings.png"
+alt = "Softfern Notes settings page."
+width = 1176
+height = 1000
+caption = "Settings"
+
+[[applications.screenshots]]
+src = "/apps/softfern-notes/screenshots/sticky.png"
+alt = "A Softfern Notes sticky note window."
+width = 380
+height = 500
+caption = "Sticky note"
+
+[[applications.requirements]]
+label = "Windows"
+value = "Windows 10 or 11, x64"
+
+[[applications.requirements]]
+label = "Linux"
+value = "x64 with X11 or Wayland and GTK 3"
+
+[[applications.requirements]]
+label = "macOS"
+value = "macOS 12 or newer, Apple silicon or Intel"
+
+[[applications.requirements]]
+label = "Network"
+value = "Not required. Used only when you explicitly check for updates."
+
+[[applications.requirements]]
+label = "Data location"
+value = "Your operating system's application data directory (softfern-notes)"
+
+[[applications.installation]]
+id = "windows"
+title = "Windows"
+instructions = """
+Three Windows packages are published:
+
+- `softfern-notes-windows-x86_64-setup.exe`: per-user installer with Start menu and optional desktop shortcuts.
+- `softfern-notes-windows-x86_64-portable.zip`: the executable with the licence and documentation. Extract it before running.
+- `softfern-notes-windows-x86_64.exe`: standalone executable.
+
+Windows SmartScreen may warn about an unsigned build. Choose **More info** and **Run anyway** only after verifying the SHA-256 checksum:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\\softfern-notes-windows-x86_64.exe
+```
+"""
+
+[[applications.installation]]
+id = "linux"
+title = "Linux"
+instructions = """
+Two Linux packages are published:
+
+- `softfern-notes-linux-x86_64.AppImage`: requires GTK 3 on the host.
+- `softfern-notes-linux-x86_64.tar.gz`: portable binary with licence and documentation.
+
+```bash
+chmod +x softfern-notes-linux-x86_64.AppImage
+./softfern-notes-linux-x86_64.AppImage
+```
+
+If FUSE is unavailable, run the AppImage with `--appimage-extract-and-run`.
+"""
+
+[[applications.installation]]
+id = "macos"
+title = "macOS"
+instructions = """
+Download `softfern-notes-macos-aarch64.app.zip` (Apple silicon) or `softfern-notes-macos-x86_64.app.zip` (Intel), extract it and move **Softfern Notes.app** to `/Applications`.
+
+The builds are not notarised. On first launch, right-click the app and choose **Open**, or remove the quarantine attribute:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Softfern Notes.app"
+```
+"""
+
+[[applications.installation]]
+id = "source"
+title = "Build from source"
+instructions = """
+Requires stable Rust 1.88 or newer and a C toolchain for the bundled SQLite library.
+
+```bash
+git clone https://github.com/Softfern/Softfern-Notes
+cd Softfern-Notes
+cargo build --release
+```
+
+The executable is `target/release/softfern-notes` (`softfern-notes.exe` on Windows).
+"""
+
+# ---------------------------------------------------------------------------
+[[applications]]
+slug = "softfern-calc"
+name = "Softfern Calc"
+kind = "application"
+status = "active"
+tagline = "A free, open-source, native desktop calculator built with Rust and Iced."
+description = """
+Softfern Calc is a lightweight replacement for the everyday system calculator. \
+It starts instantly, stays offline, and keeps your calculations and settings on \
+your computer. No accounts, no telemetry, no ads, no subscriptions."""
+repository = "Softfern-Calc"
+license = "MIT"
+icon = "/apps/softfern-calc/icon.svg"
+docs_path = "/docs/applications/softfern-calc"
+features = [
+  "Standard mode with percentages, square roots, reciprocals, parentheses and five memory functions.",
+  "Scientific mode with trigonometric functions, logarithms, exponents, factorials, constants and scientific notation.",
+  "Programmer mode with binary, octal, decimal and hexadecimal input, bitwise operations, shifts and 8/16/32/64-bit word sizes.",
+  "Offline unit converter for length, area, volume, weight, temperature, speed, time, energy, pressure, digital storage and angles.",
+  "Searchable, reusable and exportable calculation history that can be disabled.",
+  "Light, dark and system themes with a configurable fern-green accent, interface scaling and compact mode.",
+  "Reduced motion, high contrast, larger text, visible focus and full keyboard operation.",
+  "No network access and no background services.",
+]
+
+[[applications.platforms]]
+os = "windows"
+architectures = ["x86_64"]
+minimum_version = "Windows 10"
+
+[[applications.platforms]]
+os = "linux"
+architectures = ["x86_64"]
+notes = "X11 and Wayland. Targets distributions with a reasonably recent glibc and graphics stack."
+
+[[applications.platforms]]
+os = "macos"
+architectures = ["arm64", "x86_64"]
+minimum_version = "macOS 11"
+notes = "App bundles are ad-hoc signed but not notarised."
+
+[[applications.screenshots]]
+src = "/apps/softfern-calc/screenshots/standard.png"
+alt = "Softfern Calc standard calculator."
+width = 840
+height = 640
+caption = "Standard calculator"
+
+[[applications.screenshots]]
+src = "/apps/softfern-calc/screenshots/settings.png"
+alt = "Softfern Calc appearance settings."
+width = 840
+height = 640
+caption = "Appearance settings"
+
+[[applications.requirements]]
+label = "Windows"
+value = "Windows 10 or 11, x86-64"
+
+[[applications.requirements]]
+label = "Linux"
+value = "x86-64 with X11 or Wayland"
+
+[[applications.requirements]]
+label = "macOS"
+value = "macOS 11 or newer, Apple Silicon or Intel"
+
+[[applications.requirements]]
+label = "Network"
+value = "None. Softfern Calc makes no network requests."
+
+[[applications.requirements]]
+label = "Precision"
+value = "28-digit decimal arithmetic; scientific functions accurate to about 15 significant digits"
+
+[[applications.installation]]
+id = "windows"
+title = "Windows"
+instructions = """
+- `softfern-calc-windows-x86_64-setup.exe`: per-user installer with Start menu and optional desktop shortcuts. Administrator access is not required.
+- `softfern-calc-windows-x86_64.zip`: portable build. Extract it and run `softfern-calc.exe`.
+- `softfern-calc-windows-x86_64.exe`: the standalone executable.
+
+Every asset has a matching `.sha256` file, and the release includes a combined `SHA256SUMS.txt`.
+"""
+
+[[applications.installation]]
+id = "linux"
+title = "Linux"
+instructions = """
+- `softfern-calc-linux-x86_64.AppImage`: bundles the application and its non-system libraries.
+- `softfern-calc-linux-x86_64.tar.gz`: extract it and run the `softfern-calc` binary.
+
+```bash
+chmod +x softfern-calc-linux-x86_64.AppImage
+./softfern-calc-linux-x86_64.AppImage
+```
+"""
+
+[[applications.installation]]
+id = "macos"
+title = "macOS"
+instructions = """
+Download `softfern-calc-macos-aarch64.zip` (Apple Silicon) or `softfern-calc-macos-x86_64.zip` (Intel). Extract the ZIP, drag **Softfern Calc.app** to Applications, and open it.
+
+If Gatekeeper blocks the first launch, right-click the app and choose **Open**, or remove the quarantine attribute:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Softfern Calc.app"
+```
+"""
+
+[[applications.installation]]
+id = "source"
+title = "Build from source"
+instructions = """
+Requires Rust 1.88 or newer and Cargo.
+
+```bash
+git clone https://github.com/Softfern/Softfern-Calc.git
+cd Softfern-Calc
+cargo build --release
+```
+
+The executable is written to `target/release/softfern-calc` (with `.exe` on Windows).
+"""
+
+# ---------------------------------------------------------------------------
+[[applications]]
+slug = "softfern-core"
+name = "Softfern Core"
+kind = "library"
+status = "active"
+tagline = "A privacy-respecting foundation for modern Rust desktop applications built with Iced."
+description = """
+Softfern Core is a small, modular foundation for local-first desktop software. \
+It brings a consistent design system, a curated icon set, and recoverable \
+configuration to applications built with Iced, without adding telemetry, \
+accounts, advertising, or background network activity. Softfern Notes and \
+Softfern Calc are built on it."""
+repository = "Softfern-Core"
+license = "MIT"
+icon = "/apps/softfern-core/icon.svg"
+docs_path = "/docs/applications/softfern-core"
+features = [
+  "Light, dark and system-following themes with a fern-green default accent.",
+  "Typography, spacing, radius and motion tokens with interface scaling.",
+  "Reduced-motion, larger text, high-contrast and focus-visibility accessibility options.",
+  "Reusable Iced components: buttons, inputs, search bars, switches, dropdowns, dialogs, tooltips, notifications, settings and about pages.",
+  "96 curated Hugeicons Stroke Rounded icons, bundled locally with cached rendering.",
+  "Typed JSON and TOML configuration with validation, ordered migrations, atomic writes and corruption recovery.",
+  "Opt-in features: depend only on the modules an application uses.",
+]
+
+[[applications.platforms]]
+os = "windows"
+architectures = ["x86_64"]
+notes = "Tested in CI on windows-latest."
+
+[[applications.platforms]]
+os = "linux"
+architectures = ["x86_64"]
+notes = "Tested in CI on ubuntu-latest."
+
+[[applications.platforms]]
+os = "macos"
+architectures = ["arm64"]
+notes = "Tested in CI on macos-latest."
+
+[[applications.requirements]]
+label = "Rust"
+value = "1.88 or newer (edition 2021)"
+
+[[applications.requirements]]
+label = "GUI toolkit"
+value = "Iced 0.14"
+
+[[applications.requirements]]
+label = "Network"
+value = "None. No module performs network requests."
+
+[[applications.installation]]
+id = "cargo"
+title = "Cargo"
+instructions = """
+Enable only the modules your application uses. The default feature set is empty.
+
+```toml
+[dependencies]
+softfern-core = { version = "0.1", features = ["ui", "config"] }
+iced = "0.14"
+```
+
+The sibling crates can also be used independently:
+
+```toml
+softfern-ui = "0.1"
+softfern-icons = "0.1"
+softfern-config = "0.1"
+```
+"""
+
+[[applications.installation]]
+id = "git"
+title = "Git dependency"
+instructions = """
+```toml
+softfern-core = { git = "https://github.com/Softfern/Softfern-Core", features = ["full"] }
+```
+
+Published crates and public Git dependencies require no account, API key, or authentication.
+"""
+
+[[applications.packages]]
+registry = "crates.io"
+name = "softfern-core"
+url = "https://crates.io/crates/softfern-core"
+docs_url = "https://docs.rs/softfern-core"
+description = "Facade crate with application metadata and optional re-exports."
+
+[[applications.packages]]
+registry = "crates.io"
+name = "softfern-ui"
+url = "https://crates.io/crates/softfern-ui"
+docs_url = "https://docs.rs/softfern-ui"
+description = "Themes, design tokens, accessibility settings, and reusable components."
+
+[[applications.packages]]
+registry = "crates.io"
+name = "softfern-icons"
+url = "https://crates.io/crates/softfern-icons"
+docs_url = "https://docs.rs/softfern-icons"
+description = "96 curated Hugeicons Stroke Rounded icons with cached Iced rendering."
+
+[[applications.packages]]
+registry = "crates.io"
+name = "softfern-config"
+url = "https://crates.io/crates/softfern-config"
+docs_url = "https://docs.rs/softfern-config"
+description = "Typed JSON and TOML settings, validation, migrations, and safe recovery."
