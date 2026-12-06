@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/*
+ * Softfern design tokens for the web.
+ *
+ * Colors, spacing, radii, typography roles and motion durations are taken
+ * from Softfern Core (crates/softfern-ui/src/theme): Palette::light(),
+ * Palette::dark(), Spacing, Radii, Typography and Motion. Keep these values in
+ * sync with softfern-ui so the website matches Softfern applications.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  /* Palette::light() */
+  --background: #f7f9f5;
+  --background-subtle: #eff3ec;
+  --surface: #ffffff;
+  --surface-hover: #f2f6ef;
+  --surface-active: #e8f0e5;
+  --surface-elevated: #ffffff;
+  --text: #17211a;
+  --text-secondary: #4a5a4e;
+  --text-muted: #748177;
+  --text-on-accent: #ffffff;
+  --accent: #2f7044;
+  --accent-hover: #28643b;
+  --accent-pressed: #215632;
+  --accent-subtle: #e2f0e7;
+  --border: #dce5d9;
+  --border-strong: #c5d2c1;
+  --focus-ring: rgb(47 112 68 / 0.38);
+  --success: #2c7a4b;
+  --success-subtle: #e5f4ea;
+  --warning: #a4670b;
+  --warning-subtle: #fbf1db;
+  --danger: #b23a3a;
+  --danger-subtle: #fbe8e8;
+  --info: #2a629d;
+  --info-subtle: #e5f0fa;
+  --scrim: rgb(12 18 13 / 0.46);
+  --shadow: rgb(16 26 18 / 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Palette::dark() */
+  --background: #111612;
+  --background-subtle: #171e18;
+  --surface: #1a221b;
+  --surface-hover: #222c24;
+  --surface-active: #2a362c;
+  --surface-elevated: #202923;
+  --text: #edf3ee;
+  --text-secondary: #b6c2b8;
+  --text-muted: #8b998d;
+  --text-on-accent: #0b160e;
+  --accent: #7ccb93;
+  --accent-hover: #92d8a6;
+  --accent-pressed: #68b77f;
+  --accent-subtle: #233b2a;
+  --border: #2c382e;
+  --border-strong: #3e4d41;
+  --focus-ring: rgb(124 203 147 / 0.52);
+  --success: #6ccb92;
+  --success-subtle: #1d3326;
+  --warning: #e5b45f;
+  --warning-subtle: #382d19;
+  --danger: #f08a86;
+  --danger-subtle: #3a2322;
+  --info: #82b7ea;
+  --info-subtle: #1c2c3b;
+  --scrim: rgb(0 0 0 / 0.62);
+  --shadow: rgb(0 0 0 / 0.42);
+}
+
+/* Palette::high_contrast(): muted text becomes secondary, borders strengthen. */
+@media (prefers-contrast: more) {
+  :root,
+  .dark {
+    --text-muted: var(--text-secondary);
+    --border: var(--border-strong);
+    --focus-ring: var(--accent);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-subtle: var(--background-subtle);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-scrim: var(--scrim);
+  --color-shadow: var(--shadow);
+}
+
+@theme {
+  /* Softfern uses the platform system font, like the desktop applications. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  /* Radii: sm 6, md 8 (controls), lg 12 (cards), xl 16 (dialogs). */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Typography roles (Typography::default), scaled for reading on the web. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 2rem;
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+
+  /* Motion tokens: fast 120ms, normal 180ms, slow 320ms. */
+  --default-transition-duration: 120ms;
+  --ease-softfern: cubic-bezier(0.2, 0, 0, 1);
+
+  --shadow-card: 0 1px 3px var(--shadow);
+  --shadow-elevated: 0 6px 24px var(--shadow);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-subtle);
+    color: var(--text);
+  }
+
+  /* Accessibility::focus_visible: a visible ring on keyboard focus only. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Accessibility::reduced_motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* styles::card */
+  .surface-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* styles::panel */
+  .surface-panel {
+    background: var(--background-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .eyebrow {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    font-weight: 500;
+    color: var(--accent);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Prose: documentation, release notes and installation guides.
+ * ------------------------------------------------------------------------- */
+.prose {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 72ch;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose :where(h1, h2, h3, h4) {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 5.5rem;
+}
+
+.prose :where(h1) {
+  font-size: 2rem;
+  line-height: 2.5rem;
+  margin: 0 0 1rem;
+}
+.prose :where(h2) {
+  font-size: 1.375rem;
+  line-height: 1.875rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 0.25rem;
+}
+.prose :where(h3) {
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  margin: 2rem 0 0.5rem;
+}
+.prose :where(h4) {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose :where(h2, h3, h4) a.heading-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+.prose :where(p, ul, ol, table, blockquote, figure) {
+  margin: 1rem 0;
+}
+.prose :where(a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.prose :where(a:hover) {
+  text-decoration-color: var(--accent);
+}
+.prose :where(strong) {
+  color: var(--text);
+  font-weight: 600;
+}
+.prose :where(ul) {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose :where(ol) {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose :where(li) {
+  margin: 0.375rem 0;
+  padding-left: 0.25rem;
+}
+.prose :where(li::marker) {
+  color: var(--text-muted);
+}
+.prose :where(li > ul, li > ol) {
+  margin: 0.25rem 0;
+}
+.prose :where(hr) {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+.prose :where(blockquote) {
+  border-left: 3px solid var(--border-strong);
+  padding-left: 1rem;
+  color: var(--text-secondary);
+}
+.prose :where(:not(pre) > code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--text);
+  background: var(--background-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+.prose :where(img) {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  height: auto;
+}
+.prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose :where(th) {
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--border-strong);
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
+}
+.prose :where(td) {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+.prose :where(input[type="checkbox"]) {
+  accent-color: var(--accent);
+  margin-right: 0.375rem;
+}
+
+/* Shiki dual themes: colors are emitted as CSS variables per token. */
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  padding: 1rem 1.125rem;
+  margin: 0;
+  background: transparent !important;
+  tab-size: 4;
+}
+.code-block pre code {
+  display: block;
+  min-width: max-content;
+}
+.code-block .shiki,
+.code-block .shiki span {
+  color: var(--shiki-light);
+}
+.dark .code-block .shiki,
+.dark .code-block .shiki span {
+  color: var(--shiki-dark);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The search dialog has its own clear button. */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "softfern-website",
+  "private": true,
+  "description": "The Softfern website: Next.js frontend and Rust API.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @softfern/web dev",
+    "build": "pnpm --filter @softfern/web build",
+    "start": "pnpm --filter @softfern/web start",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}
