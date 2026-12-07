@@ -1,7 +1,7 @@
 ---
 title: Configuration
 description: Where Softfern applications store settings and data, and how settings are validated and recovered.
-order: 5
+order: 6
 ---
 
 Every setting can be changed from the application's settings screen. This page explains where the settings are stored and what happens when a settings file is invalid, which is useful for backups, moving to a new computer or troubleshooting.
@@ -17,6 +17,8 @@ Each application keeps everything in its own folder inside the operating system'
 | macOS | `~/Library/Application Support/<application>` |
 
 `<application>` is `softfern-notes` or `softfern-calc`.
+
+Softfern Tasks uses the platform configuration and data directories instead (for example `~/.config/softferntasks` and `~/.local/share/softferntasks` on Linux) and shows the exact paths under **Settings → Data**. Set `SOFTFERN_TASKS_HOME` to keep all of its files in one directory.
 
 ### Softfern Notes
 

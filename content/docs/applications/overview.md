@@ -4,21 +4,21 @@ description: An overview of the applications and libraries Softfern publishes an
 order: 1
 ---
 
-Softfern currently publishes two desktop applications and one Rust library. All three are open source under the MIT License and developed in the [Softfern GitHub organization](https://github.com/Softfern).
+Softfern publishes three desktop applications and one Rust library. All three are open source under the MIT License and developed in the [Softfern GitHub organization](https://github.com/Softfern).
 
 ## Applications
 
-| | Softfern Notes | Softfern Calc |
-|---|---|---|
-| Purpose | Notes, sticky notes and Markdown | Calculator and unit converter |
-| Storage | Local SQLite database | Local JSON files |
-| Network | Only when you check for updates or open a repository link | None |
-| Windows | 10 and 11, x86_64 | 10 and 11, x86_64 |
-| Linux | x86_64, X11 or Wayland, GTK 3 | x86_64, X11 or Wayland |
-| macOS | 12 or newer, Apple silicon and Intel | 11 or newer, Apple silicon and Intel |
-| Guide | [Softfern Notes](/docs/applications/softfern-notes) | [Softfern Calc](/docs/applications/softfern-calc) |
+| | Softfern Notes | Softfern Calc | Softfern Tasks |
+|---|---|---|---|
+| Purpose | Notes, sticky notes and Markdown | Calculator and unit converter | Tasks, projects and deadlines |
+| Storage | Local SQLite database | Local JSON files | Local SQLite database |
+| Network | Only when you check for updates or open a repository link | None | Only when you sign in to a sync server you choose |
+| Windows | 10 and 11, x86_64 | 10 and 11, x86_64 | x86_64 |
+| Linux | x86_64, X11 or Wayland, GTK 3 | x86_64, X11 or Wayland | x86_64, X11 or Wayland |
+| macOS | 12 or newer, Apple silicon and Intel | 11 or newer, Apple silicon and Intel | 12 or newer, Apple silicon and Intel |
+| Guide | [Softfern Notes](/docs/applications/softfern-notes) | [Softfern Calc](/docs/applications/softfern-calc) | [Softfern Tasks](/docs/applications/softfern-tasks) |
 
-Both applications are written in Rust with the [Iced](https://iced.rs) toolkit and use native window decorations. Neither uses Electron, Tauri, a WebView, HTML or JavaScript.
+All three applications are written in Rust with the [Iced](https://iced.rs) toolkit and use native window decorations. None of them uses Electron, Tauri, a WebView, HTML or JavaScript.
 
 ## Library
 

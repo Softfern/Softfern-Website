@@ -82,7 +82,9 @@ Under the database's **Backups** tab, add an S3-compatible destination and sched
    API_REVALIDATE_SECONDS=300
    ```
 
-   `<api-app-name>` is the App Name from step 2.7. Server-side requests then stay on the internal network and are not rate limited, because the API exempts private network addresses.
+   `<api-app-name>` is the App Name from step 2.7.
+
+   The logo and favicons are the Softfern GitHub avatar, fetched by the website at runtime from `github.com` and `avatars.githubusercontent.com`. Each deployment starts with an empty cache, so a new avatar appears on the next deploy (or within an hour). Without outbound internet access the built-in fern icon is shown. Server-side requests then stay on the internal network and are not rate limited, because the API exempts private network addresses.
 
 6. **Domains:** add `softfern.sumox.net`, container port `3000`, HTTPS enabled, Let's Encrypt.
 7. Deploy. The health check calls `/healthz`, which does not depend on the API.

@@ -12,6 +12,7 @@ Softfern builds simple, lightweight and open-source software for everyday use. E
 |---|---|---|
 | [Softfern Notes](/apps/softfern-notes) | Desktop application | A private, offline-first notes application with sticky notes and a Markdown editor. |
 | [Softfern Calc](/apps/softfern-calc) | Desktop application | A native calculator with standard, scientific and programmer modes and a unit converter. |
+| [Softfern Tasks](/apps/softfern-tasks) | Desktop application | A task manager with projects, deadlines, priorities and optional self-hosted sync. |
 | [Softfern Core](/apps/softfern-core) | Rust library | The shared design system, icon set and configuration library the applications are built on. |
 
 The applications are native desktop programs written in Rust with the [Iced](https://iced.rs) GUI toolkit. They do not embed a browser engine, so there is no Electron, Tauri or WebView involved.
@@ -19,7 +20,7 @@ The applications are native desktop programs written in Rust with the [Iced](htt
 ## Principles
 
 - **Private by default.** No accounts, telemetry, analytics or advertising. Your data stays on your computer.
-- **Offline first.** Applications work without a network connection. Softfern Notes only uses the network when you explicitly check for updates or open a repository link; Softfern Calc has no network access at all.
+- **Offline first.** Applications work without a network connection. Softfern Notes only uses the network when you explicitly check for updates or open a repository link, Softfern Tasks only when you sign in to a sync server you choose, and Softfern Calc has no network access at all.
 - **Consistent.** Applications share the Softfern Core design system: the fern-green accent, light and dark themes, typography, spacing, controls and icons.
 - **Accessible.** Reduced motion, high contrast, larger text, visible focus and keyboard operation are built into the shared design system.
 

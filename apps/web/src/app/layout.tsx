@@ -27,6 +27,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: `${siteConfig.name} · ${siteConfig.slogan}`, description: siteConfig.description },
   robots: { index: true, follow: true },
+  icons: {
+    icon: [
+      { url: "/brand/favicon-32.png", sizes: "32x32" },
+      { url: "/brand/icon-192.png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/brand/apple-icon.png", sizes: "180x180" }],
+  },
   formatDetection: { telephone: false },
 };
 
@@ -45,7 +52,7 @@ const organizationJsonLd = {
   name: siteConfig.name,
   slogan: siteConfig.slogan,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/icon.svg`,
+  logo: `${siteConfig.url}/brand/icon-512.png`,
   sameAs: [siteConfig.github.url],
 };
 

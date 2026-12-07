@@ -16,7 +16,7 @@ Each release provides packages for the platforms the application supports. File 
 | Linux (x86_64) | AppImage and `.tar.gz` archive |
 | macOS (Apple silicon and Intel) | Zipped app bundle for `aarch64` (Apple silicon) or `x86_64` (Intel) |
 
-The exact files differ per application and release. The application pages for [Softfern Notes](/apps/softfern-notes#installation) and [Softfern Calc](/apps/softfern-calc#installation) describe each package.
+The exact files differ per application and release; Softfern Tasks, for example, currently ships plain ZIP and `.tar.gz` archives only. The application pages for [Softfern Notes](/apps/softfern-notes#installation), [Softfern Calc](/apps/softfern-calc#installation) and [Softfern Tasks](/apps/softfern-tasks#installation) describe each package.
 
 ## Verify the download
 

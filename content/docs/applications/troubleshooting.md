@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting
 description: Solutions for common installation and runtime problems with Softfern applications.
-order: 6
+order: 7
 ---
 
 ## Installation

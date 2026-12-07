@@ -297,6 +297,119 @@ The executable is written to `target/release/softfern-calc` (with `.exe` on Wind
 
 # ---------------------------------------------------------------------------
 [[applications]]
+slug = "softfern-tasks"
+name = "Softfern Tasks"
+kind = "application"
+status = "active"
+tagline = "A simple, modern task manager with projects, deadlines, priorities and optional sync."
+description = """
+Softfern Tasks is a native desktop task manager for Windows, Linux and macOS, \
+written in Rust with Iced and the Softfern design system. Tasks are stored on \
+your computer and everything works offline. An optional, self-hostable sync \
+server keeps several devices in sync. No account is needed to use the app."""
+repository = "Softfern-Tasks"
+license = "MIT"
+icon = "/apps/softfern-tasks/icon.svg"
+docs_path = "/docs/applications/softfern-tasks"
+features = [
+  "Dashboard with overdue, today and upcoming tasks, statistics, project progress and recent activity.",
+  "Tasks with descriptions, due dates and times, priorities, statuses, projects, tags and subtasks.",
+  "Inbox, Today, Upcoming, All tasks and Completed views, plus a view per project or tag.",
+  "Projects with colours, descriptions and progress; tags with filtering by one or more tags.",
+  "Search, filters and sorting by created, updated, due date, priority or title.",
+  "Quick add and keyboard shortcuts for everything (press F1 for the full list).",
+  "Light, dark and system themes, compact density and high contrast.",
+  "Export everything to JSON and import it again to merge or replace.",
+  "Optional sync with a self-hostable server; offline changes are sent on the next sync.",
+]
+
+[[applications.platforms]]
+os = "windows"
+architectures = ["x86_64"]
+notes = "Binaries are not code-signed, so SmartScreen may show a warning."
+
+[[applications.platforms]]
+os = "linux"
+architectures = ["x86_64"]
+notes = "X11 or Wayland."
+
+[[applications.platforms]]
+os = "macos"
+architectures = ["arm64", "x86_64"]
+minimum_version = "macOS 12"
+notes = "Ad-hoc signed, not notarised."
+
+[[applications.requirements]]
+label = "Windows"
+value = "Windows x64"
+
+[[applications.requirements]]
+label = "Linux"
+value = "x64 with X11 or Wayland"
+
+[[applications.requirements]]
+label = "macOS"
+value = "macOS 12 or newer, Apple silicon or Intel"
+
+[[applications.requirements]]
+label = "Network"
+value = "Not required. Used only when you sign in to a sync server you choose."
+
+[[applications.installation]]
+id = "windows"
+title = "Windows"
+instructions = """
+Download `softfern-tasks-windows-x86_64.zip`, extract it and run `softfern-tasks.exe`. The archive also contains the optional sync server, `softfern-tasks-api.exe`.
+
+The binaries are not code-signed, so Windows SmartScreen may warn about them. Verify the download with the matching `.sha256` file first:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\\softfern-tasks-windows-x86_64.zip
+```
+"""
+
+[[applications.installation]]
+id = "linux"
+title = "Linux"
+instructions = """
+Download `softfern-tasks-linux-x86_64.tar.gz`, extract it and run the `softfern-tasks` binary. The archive also contains the optional sync server, `softfern-tasks-api`.
+
+```bash
+sha256sum -c softfern-tasks-linux-x86_64.tar.gz.sha256
+tar -xzf softfern-tasks-linux-x86_64.tar.gz
+./softfern-tasks-linux-x86_64/softfern-tasks
+```
+"""
+
+[[applications.installation]]
+id = "macos"
+title = "macOS"
+instructions = """
+Download `softfern-tasks-macos-aarch64.zip` (Apple silicon) or `softfern-tasks-macos-x86_64.zip` (Intel), extract it and move **Softfern Tasks.app** to Applications.
+
+The app is ad-hoc signed but not notarised. On first launch, right-click the app and choose **Open**, or remove the quarantine attribute:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Softfern Tasks.app"
+```
+"""
+
+[[applications.installation]]
+id = "source"
+title = "Build from source"
+instructions = """
+Requires Rust 1.94 or newer. On Linux, install `libxkbcommon-dev` and `libwayland-dev` first.
+
+```bash
+git clone https://github.com/Softfern/Softfern-Tasks.git
+cd Softfern-Tasks
+cargo install --path crates/desktop --locked
+softfern-tasks
+```
+"""
+
+# ---------------------------------------------------------------------------
+[[applications]]
 slug = "softfern-core"
 name = "Softfern Core"
 kind = "library"

@@ -148,6 +148,7 @@ TEST_DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres cargo tes
 | `API_INTERNAL_URL` | Runtime | API URL for server-side requests, e.g. the internal Docker hostname `http://softfern-api:8080`. Falls back to `NEXT_PUBLIC_API_URL` |
 | `API_REVALIDATE_SECONDS` | Runtime | Cache lifetime for API responses (default `300`) |
 | `SOFTFERN_CONTENT_DIR` | Runtime | Documentation directory (set in the Docker image) |
+| `SOFTFERN_LOGO_URL` | Runtime | Optional logo source; defaults to the GitHub organization avatar `https://github.com/Softfern.png` |
 
 The website holds no secrets. `NEXT_PUBLIC_*` values are public by design.
 
@@ -170,6 +171,7 @@ The API is documented on the website under [API](https://softfern.sumox.net/docs
 2. A background task fetches each application's GitHub releases, classifies the assets by platform and package type, reads checksums from GitHub's asset digests or published checksum files, and stores everything in PostgreSQL.
 3. API endpoints read only from PostgreSQL, so they stay fast and keep working when GitHub is unavailable or rate limited.
 4. The website requests the API from the server, caches responses in the Next.js data cache, and revalidates them in the background.
+5. The logo, favicons, web manifest icons and Open Graph image use the Softfern GitHub organization avatar. The website fetches it on the server and serves it from `/brand/*`, so every deployment shows the current avatar, and it is refreshed hourly. If GitHub is unreachable, the built-in fern icon is used.
 
 To add an application, add it to the catalog, add its icon and screenshots under `apps/web/public/apps/<slug>/`, and deploy the API.
 

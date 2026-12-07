@@ -12,6 +12,7 @@ Softfern projects are developed in the open, and contributions are welcome: bug 
 |---|---|
 | [Softfern-Notes](https://github.com/Softfern/Softfern-Notes) | The Softfern Notes desktop application |
 | [Softfern-Calc](https://github.com/Softfern/Softfern-Calc) | The Softfern Calc desktop application |
+| [Softfern-Tasks](https://github.com/Softfern/Softfern-Tasks) | The Softfern Tasks desktop application and its sync server |
 | [Softfern-Core](https://github.com/Softfern/Softfern-Core) | The shared design system, icons and configuration crates |
 | [Softfern-Website](https://github.com/Softfern/Softfern-Website) | This website and its API |
 

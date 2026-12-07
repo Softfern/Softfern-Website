@@ -1,7 +1,7 @@
 ---
 title: Softfern Core
 description: The shared Rust foundation for Softfern applications - design system, icons and configuration for Iced.
-order: 4
+order: 5
 ---
 
 Softfern Core is a small, modular foundation for local-first desktop software built with [Iced](https://iced.rs). It gives every Softfern application the same design system, icon set and recoverable configuration. It is a Rust library, so there is nothing to download from the Downloads page: you add it to a project with Cargo.

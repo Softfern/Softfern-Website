@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Browsers request /favicon.ico by default; serve the GitHub avatar there too.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/brand/favicon-32.png" }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

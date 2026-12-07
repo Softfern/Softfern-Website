@@ -4,7 +4,7 @@ description: Build Softfern Notes, Softfern Calc and Softfern Core from source w
 order: 2
 ---
 
-All Softfern applications are standard Cargo projects. You need a stable Rust toolchain, version 1.88 or newer, which you can install with [rustup](https://rustup.rs).
+All Softfern applications are standard Cargo projects. You need a stable Rust toolchain (1.88 or newer; 1.94 or newer for Softfern Tasks), which you can install with [rustup](https://rustup.rs).
 
 ## Softfern Notes
 
@@ -44,6 +44,18 @@ cargo build --release
 ```
 
 The executable is written to `target/release/softfern-calc` (`softfern-calc.exe` on Windows).
+
+## Softfern Tasks
+
+Softfern Tasks needs Rust 1.94 or newer. On Linux, install `libxkbcommon-dev` and `libwayland-dev` first.
+
+```bash
+git clone https://github.com/Softfern/Softfern-Tasks.git
+cd Softfern-Tasks
+cargo build --release -p softfern-tasks
+```
+
+The optional sync server is built with `cargo build --release -p softfern-tasks-api`, or run with `docker compose up --build`.
 
 ## Softfern Core
 
