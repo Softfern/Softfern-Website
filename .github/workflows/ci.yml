@@ -141,8 +141,15 @@ jobs:
           done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/apps/does-not-exist)" = 404
 
+      # `docker port` lists only published mappings (`docker compose port`
+      # prints ":0" for an unpublished port).
       - name: PostgreSQL is not published
-        run: test -z "$(docker compose port postgres 5432 2>/dev/null || true)"
+        run: |
+          published="$(docker port "$(docker compose ps -q postgres)")"
+          if [ -n "$published" ]; then
+            echo "PostgreSQL must not be published: $published"
+            exit 1
+          fi
 
       - name: Logs
         if: failure()
