@@ -423,7 +423,7 @@ accounts, advertising, or background network activity. Softfern Notes and \
 Softfern Calc are built on it."""
 repository = "Softfern-Core"
 license = "MIT"
-icon = "/apps/softfern-core/icon.svg"
+icon = "/brand/icon-192.png"
 docs_path = "/docs/applications/softfern-core"
 features = [
   "Light, dark and system-following themes with a fern-green default accent.",

@@ -5,7 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { archLabels, osLabels, statusLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-/** An application icon from the catalog. SVG icons are served as-is. */
+/**
+ * An application icon from the catalog. SVG icons and the proxied GitHub
+ * avatar (`/brand/*`, which can fall back to SVG) are served as-is.
+ */
 export function AppIcon({ src, name, size = 48, className }: { src: string; name: string; size?: number; className?: string }) {
   return (
     <Image
@@ -13,7 +16,7 @@ export function AppIcon({ src, name, size = 48, className }: { src: string; name
       alt={`${name} icon`}
       width={size}
       height={size}
-      unoptimized={src.endsWith(".svg")}
+      unoptimized={src.endsWith(".svg") || src.startsWith("/brand/")}
       className={cn("shrink-0 rounded-[22%]", className)}
     />
   );

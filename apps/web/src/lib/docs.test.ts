@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -7,7 +7,8 @@ import { getAdjacentDocs, getAllDocs, getDoc, getDocsNav, headings, plainText } 
 
 // Static routes that documentation may link to, besides other documentation pages.
 const STATIC_ROUTES = new Set(["/", "/apps", "/docs", "/downloads", "/releases"]);
-const appSlugs = new Set(readdirSync(path.resolve(import.meta.dirname, "../../public/apps")));
+const catalog = readFileSync(path.resolve(import.meta.dirname, "../../../../services/api/catalog/applications.toml"), "utf8");
+const appSlugs = new Set([...catalog.matchAll(/^slug = "([a-z0-9-]+)"$/gm)].map((m) => m[1]!));
 
 describe("documentation content", () => {
   it("has the expected categories in order", () => {
