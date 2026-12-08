@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatBytes, formatDate, pluralize, shortHash } from "./format";
+import { formatBytes, formatCount, formatDate, formatDownloads, pluralize, shortHash, totalDownloads } from "./format";
 
 describe("formatBytes", () => {
   it("uses bytes below one kilobyte", () => {
@@ -47,5 +47,33 @@ describe("pluralize", () => {
     expect(pluralize(1, "release")).toBe("1 release");
     expect(pluralize(2, "release")).toBe("2 releases");
     expect(pluralize(0, "entry", "entries")).toBe("0 entries");
+  });
+});
+
+describe("download counts", () => {
+  it("formats counts with thousands separators", () => {
+    expect(formatCount(0)).toBe("0");
+    expect(formatCount(1234567)).toBe("1,234,567");
+  });
+
+  it("labels downloads in singular and plural", () => {
+    expect(formatDownloads(0)).toBe("0 downloads");
+    expect(formatDownloads(1)).toBe("1 download");
+    expect(formatDownloads(12345)).toBe("12,345 downloads");
+  });
+
+  it("totals package downloads and ignores checksum files", () => {
+    expect(
+      totalDownloads([
+        { kind: "installer", download_count: 120 },
+        { kind: "appimage", download_count: 30 },
+        { kind: "checksum", download_count: 500 },
+      ]),
+    ).toBe(150);
+    expect(totalDownloads([])).toBe(0);
+  });
+
+  it("never lets a bad count lower the total", () => {
+    expect(totalDownloads([{ kind: "archive", download_count: -5 }, { kind: "archive", download_count: 7 }])).toBe(7);
   });
 });

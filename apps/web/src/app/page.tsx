@@ -8,6 +8,7 @@ import { ReleaseItem } from "@/components/release-item";
 import { ApiUnavailable, EmptyState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { getApps, getReleases, getSiteConfig, settle } from "@/lib/api";
+import { totalDownloads } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
@@ -198,7 +199,7 @@ export default async function HomePage() {
         ) : (
           <div className="divide-y divide-border border-y border-border">
             {releases.data.data.map((release) => (
-              <ReleaseItem key={`${release.app_slug}-${release.tag}`} release={release} />
+              <ReleaseItem key={`${release.app_slug}-${release.tag}`} release={release} downloads={totalDownloads(release.assets)} />
             ))}
           </div>
         )}

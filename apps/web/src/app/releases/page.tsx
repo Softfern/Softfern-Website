@@ -8,7 +8,7 @@ import { releaseHref } from "@/components/release-item";
 import { ApiUnavailable, EmptyState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { getApps, getReleases, settle } from "@/lib/api";
-import { formatDate, pluralize } from "@/lib/format";
+import { formatDate, formatDownloads, pluralize, totalDownloads } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,7 @@ async function ReleaseEntry({ release, repoUrl }: { release: Release; repoUrl?: 
           {formatDate(release.published_at)}
         </time>
         <p className="mt-1 text-text-muted">{release.app_name}</p>
+        <p className="mt-1 text-text-muted">{formatDownloads(totalDownloads(release.assets))}</p>
       </div>
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">

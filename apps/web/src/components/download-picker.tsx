@@ -9,7 +9,7 @@ import { CopyButton } from "@/components/copy-button";
 import { GitHubIcon, Icon } from "@/components/icons/icon";
 import { releaseHref } from "@/components/release-item";
 import { Badge } from "@/components/ui/badge";
-import { archDescriptions, archLabels, formatBytes, formatDate, osLabels } from "@/lib/format";
+import { archDescriptions, archLabels, formatBytes, formatDate, formatDownloads, osLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Preference order when several packages exist for one platform. */
@@ -217,7 +217,7 @@ export function DownloadPicker({ entries, initialApp, initialOs, initialArch }: 
                       {recommended.name}
                     </p>
                     <p className="mt-0.5 text-caption text-text-muted">
-                      {recommended.label} · {formatBytes(recommended.size_bytes)}
+                      {recommended.label} · {formatBytes(recommended.size_bytes)} · {formatDownloads(recommended.download_count)}
                     </p>
                   </div>
                   <a

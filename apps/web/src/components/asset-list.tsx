@@ -2,7 +2,7 @@ import type { Asset } from "@softfern/shared";
 
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icons/icon";
-import { archLabels, formatBytes, osLabels, shortHash } from "@/lib/format";
+import { archLabels, formatBytes, formatDownloads, osLabels, shortHash } from "@/lib/format";
 
 /** Release files with size, checksum and official GitHub download links. */
 export function AssetList({ assets }: { assets: Asset[] }) {
@@ -23,6 +23,7 @@ export function AssetList({ assets }: { assets: Asset[] }) {
                 asset.os && osLabels[asset.os],
                 asset.architecture && archLabels[asset.architecture],
                 formatBytes(asset.size_bytes),
+                asset.kind !== "checksum" && formatDownloads(asset.download_count),
               ]
                 .filter(Boolean)
                 .join(" · ")}

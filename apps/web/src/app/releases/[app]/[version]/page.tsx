@@ -9,7 +9,7 @@ import { ApiUnavailable } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ApiRequestError, getApp, getRelease } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { formatCount, formatDate, totalDownloads } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -138,10 +138,17 @@ export default async function ReleasePage({ params }: Props) {
                 <dd className="text-text">{files.length}</dd>
               </div>
               <div className="flex justify-between gap-4">
+                <dt className="text-text-muted">Downloads</dt>
+                <dd className="text-text">{formatCount(totalDownloads(files))}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
                 <dt className="text-text-muted">Channel</dt>
                 <dd className="text-text">{release.prerelease ? "Prerelease" : "Stable"}</dd>
               </div>
             </dl>
+            <p className="mt-3 text-caption text-text-muted">
+              Download counts are reported by GitHub. This website does not track visitors.
+            </p>
             <div className="mt-5 flex flex-col gap-2">
               {app.kind === "application" && files.length > 0 && (
                 <Button asChild variant="primary" className="w-full">
